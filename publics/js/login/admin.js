@@ -1,0 +1,12 @@
+$.ajax({
+    url:"/admin",
+    method:"post",
+    success:(data)=>{
+        if(data.status){
+            alert(data.status)
+        }
+        if(data.error){
+            alert(data.error)
+        }
+    } 
+}) 

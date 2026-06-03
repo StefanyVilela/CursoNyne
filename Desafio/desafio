@@ -1,0 +1,3 @@
+Crie uma rota chamada "fale conosco" 
+html = inputs obrigatorios (nome, contato, email, endereço, campo livre)
+uma rota que receba as informações atraves do formdata e as informações aparecam separadas
