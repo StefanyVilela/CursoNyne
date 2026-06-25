@@ -13,7 +13,7 @@ $("#register").on("submit", (evt)=>{
     formData.append("email", email.value) 
     formData.append("password", password.value)
 
-    $.ajax({ 
+    $.ajax({ // ajax conectar com o servidor
         url:"/register", 
         method:"post", 
         data: formData, 

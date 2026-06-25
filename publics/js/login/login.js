@@ -2,7 +2,8 @@ const user = document.getElementById("user") // Criamos uma variavel para o inpu
 const password = document.getElementById("password") // Criamos uma variavel para o input password
 
 $("#login").on("submit", (evt)=>{
-    evt.preventDefault() // Parametro do evento submit que previne o envio do formulario
+    evt.preventDefault()
+     // Parametro do evento submit que previne o envio do formulario
 
     const formData = new FormData() //new = cria uma nova instancia para cada click, previne de misturar as informações 
     //criando uma variavel do tipo formdata que criptografa informações
@@ -22,6 +23,9 @@ $("#login").on("submit", (evt)=>{
             }
             if(data.status){
                 alert(data.status)
+            }
+            if(data.senhaInvalida){
+                alert(data.senhaInvalida)
             }
         }
     })

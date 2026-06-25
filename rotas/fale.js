@@ -1,6 +1,5 @@
-const express = require("express")
 const uploads = require("../modules/uploads")
-const router = express.Router()
+const router = require("express").Router() 
 
 router.get("/", (req , ress)=>{
     ress.render("fale")

@@ -1,6 +1,5 @@
-const express = require("express")
+const router = require("express").Router()
 const uploads = require("../modules/uploads")
-const router = express.Router()
 const mysql = require("../modules/database")
 
 router.get("/", (req , ress)=>{
@@ -8,7 +7,14 @@ router.get("/", (req , ress)=>{
 })
 
 router.post("/", uploads.any(), (req , ress)=>{
-    mysql.query(`SELECT * FROM usuarios WHERE email="${req.body.email}" OR user="${req.body.user}"` , (err, result)=>{
+    const sqlInsertInto = "INSERT INTO usuarios (nome, senha, email, user) VALUES (?,?,?,?)"
+    const sqlSelect = "SELECT * FROM usuarios WHERE email=? OR user=?"
+
+    const database = [
+        req.body.email, 
+        req.body.user
+    ]
+    mysql.query(sqlSelect, database, (err, result)=>{
         if(err){
             console.log(err.message)
             return ress.json({
@@ -22,7 +28,13 @@ router.post("/", uploads.any(), (req , ress)=>{
             })
         }
 
-        mysql.query(`INSERT INTO usuarios (nome, senha, email, user) VALUES ("${req.body.name}", "${req.body.password}", "${req.body.email}", "${req.body.user}")`, (err, result)=>{
+        const database = [
+            req.body.name,
+            req.body.password,
+            req.body.email,
+            req.body.user
+        ]
+        mysql.query(sqlInsertInto, database, (err, result)=>{
             if(err){
                 console.log(err.message)
                 return ress.json({
