@@ -87,8 +87,11 @@ function tabelafuncionarios(usuarios) {
                 <td>${usuario.email}</td>
                 <td>${usuario.user}</td>
                 <td>
-                    <button class="delete" id="butaodeletar-${id}" data-userid="${usuario.userid}">
-                        ❌
+                    <button title="Deletar" class="delete" id="butaodeletar-${id}" data-userid="${usuario.userid}">
+                        <i class="fa-solid fa-trash" style="color: rgb(255, 59, 59);"></i>
+                    </button>
+                    <button title="Editar" class="delete" id="butaoeditar-${id}" data-userid="${usuario.userid}" data-nome="${usuario.nome}" data-email="${usuario.email}" data-user="${usuario.user}">
+                        <i class="fa-regular fa-pen-to-square"></i>
                     </button>
                 </td>
             </tr>
@@ -97,6 +100,7 @@ function tabelafuncionarios(usuarios) {
 
     document.getElementById("tabela").innerHTML = html
     deletarusuarios()
+    editarusuarios()
 }
 
 function deletarusuarios(){
@@ -127,6 +131,45 @@ function deletarusuarios(){
         })
     })
 }
+
+function editarusuarios(){
+    const buttons = document.querySelectorAll("[id^='butaoeditar-']")
+    buttons.forEach((button)=>{
+        button.addEventListener("click", ()=>{
+            document.getElementById("change_name").value=button.dataset.nome
+            document.getElementById("change_user").value=button.dataset.user
+            document.getElementById("change_email").value=button.dataset.email
+            document.getElementById("change_usuarios").dataset.userid=button.dataset.userid
+            document.getElementById("div_formulario").hidden=false
+        })
+    })
+}
+
+$("#change_usuarios").on("submit", (evt)=>{
+    evt.preventDefault()
+
+    const nome = document.getElementById("change_name")
+    const user = document.getElementById("change_user")
+    const email = document.getElementById("change_email")
+
+    const formData = new FormData()
+
+    formData.append("nome", nome.value)
+    formData.append("user", user.value)
+    formData.append("email", email.value)
+    formData.append("userid", evt.target.dataset.userid)
+
+    $.ajax({
+        url:"/funcionario/editar",
+        method:"post",
+        data: formData,
+        contentType: false,
+        processData: false,
+        error:(err)=>{
+            console.log(err)
+        }
+    })
+})
 
 function buscarusuarios(){
     $.ajax({

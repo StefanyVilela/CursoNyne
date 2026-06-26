@@ -44,6 +44,10 @@ router.post("/deletar", (req, ress)=>{
     }
 })
 
+router.post("/editar", uploads.any(), (req, ress)=>{
+    console.log(req.body)
+})
+
 router.post("/", uploads.any(), (req , ress)=>{
     const sqlSelect = "SELECT * FROM permissions WHERE userid=? AND name=?"
 
@@ -147,7 +151,6 @@ router.post("/usuarios", (req , ress)=>{
                         errdb:"erro"
                     })
                 }
-                console.log(result)
                 ress.json({
                     resultado:result,
                     status:true
