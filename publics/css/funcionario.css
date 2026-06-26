@@ -67,8 +67,8 @@ input {
 }
 
 .informações{
-    height: 550px;
-    width: 700px;
+    height: 700px;
+    width: 900px;
     display: flex;
     flex-direction: column;
     justify-content: center;
