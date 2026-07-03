@@ -1,16 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
-
+ 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: "Montserrat";
 }
-
+ 
 header{
     background-color: white;
+    transition: left 0.3s ease;
 }
-
+ 
 body {
     display: flex;
     justify-content: center;
@@ -19,29 +20,30 @@ body {
     gap: 10px;
     background-color: rgb(219, 219, 219); 
 }
-
+ 
 h1{
     color:gray;
-    font-size: 20px;
+    font-size: 25px;
+ 
 }
-
+ 
 .funcionario {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap:30px;
 }
-
+ 
 input {
     border-radius: 5px;
     border: 1px solid;
     text-align: center;
-    height: 20px;
+    height: 30px;
 }
-
+ 
 .botao {
     border-radius: 5px;
     border: none;
-    height: 30px;
+    height: 40px;
     width: 100px;
     display: flex;
     justify-content: center;
@@ -52,10 +54,10 @@ input {
     cursor: pointer;
     color:white;
 }
-
-
+ 
+ 
 .body {
-    height: 550px;
+    height: 850px;
     width: 300px;
     display: flex;
     flex-direction: column;
@@ -65,24 +67,29 @@ input {
     box-shadow: 0 5px 5px rgba(0, 0, 0, 0.3);
     background-color: white;
 }
-
+ 
 .informações{
-    height: 700px;
+    height: 850px;
     width: 900px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: stretch;
     border-radius: 5px;
     box-shadow: 0 5px 5px rgba(0, 0, 0, 0.3);
     background-color: white;
     position: relative;
+    overflow: hidden;
+}
+ 
+.tabela-scroll {
+    flex: 1;
+    width: 100%;
     overflow-y: auto;
 }
-
+ 
 p {
-    position: sticky;
-    top:0px;
+    margin-bottom: 0;
     width: 100%;
     background: linear-gradient(to right, #4facfe, #3846c0);
     color: white;
@@ -92,15 +99,16 @@ p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-shrink: 0;
 }
-
+ 
 .informações thead tr td {
     position: sticky;
-    top: 45px;
+    top: 0;
     background-color: white;
     z-index: 1;
 }
-
+ 
 header {
     position: fixed;
     top: 0;
@@ -115,13 +123,13 @@ header {
     z-index: 1000;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
-
+ 
 header span {
     color: white;
     font-size: 18px;
     font-weight: bold;
 }
-
+ 
 #menuBtn {
     background: none;
     border: none;
@@ -132,7 +140,7 @@ header span {
     height: auto;
     padding: 0 5px;
 }
-
+ 
 #sidebar {
     position: fixed;
     top: 50px;
@@ -144,12 +152,12 @@ header span {
     transition: left 0.3s ease;
     z-index: 999;
 }
-
+ 
 #sidebar ul {
     list-style: none;
     padding: 20px 0;
 }
-
+ 
 #sidebar ul li a {
     display: block;
     padding: 15px 25px;
@@ -158,12 +166,12 @@ header span {
     font-size: 15px;
     transition: background 0.2s;
 }
-
+ 
 #sidebar ul li a:hover {
     background: linear-gradient(to right, #4facfe22, #4f60fe22);
     color: #4facfe;
 }
-
+ 
 #overlay {
     display: none;
     position: fixed;
@@ -174,12 +182,230 @@ header span {
     background: rgba(0,0,0,0.3);
     z-index: 998;
 }
-
+ 
 body {
     padding-top: 60px;
 }
-
+ 
 .delete {
     border:none;
     background-color: transparent;
 }
+ 
+#div_formulario {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+ 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+ 
+#div_formulario.show {
+    opacity: 1;
+    visibility: visible;
+}
+ 
+#change_usuarios {
+    background: #fff;
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    position: relative;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+ 
+    transform: scale(0.85);
+    transition: transform 0.3s ease;
+}
+ 
+#div_formulario.show #change_usuarios {
+    transform: scale(1);
+}
+ 
+#change_usuarios::before {
+    content: "×";
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #888;
+    line-height: 1;
+}
+ 
+#change_usuarios::before:hover {
+    color: #333;
+}
+ 
+#change_usuarios input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+ 
+#change_usuarios input:focus {
+    border-color: #6a8dff;
+}
+ 
+#change_usuarios button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6a8dff, #4a63e0);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+ 
+#change_usuarios button:hover {
+    opacity: 0.9;
+}
+ 
+h3 {
+    color:gray;
+    font-size: 20px;
+}
+
+#div_senha_formulario {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#div_senha_formulario.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#change_senhas {
+    background: #fff;
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    position: relative;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    transform: scale(0.85);
+    transition: transform 0.3s ease;
+}
+
+#div_senha_formulario.show #change_senhas {
+    transform: scale(1);
+}
+
+#change_senhas::before {
+    content: "×";
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #888;
+    line-height: 1;
+}
+
+#change_senhas::before:hover {
+    color: #333;
+}
+
+#change_senhas label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: -6px;
+}
+
+#change_senhas input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+#change_senhas input:focus {
+    border-color: #6a8dff;
+}
+
+#change_senhas button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6a8dff, #4a63e0);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#change_senhas button:hover {
+    opacity: 0.9;
+}
+
+.editar-senha{
+    border: none;
+}
+
+
+.p_footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 40px;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    z-index: 999;
+    font-size: 15px;
+    color: #555;
+    background: #fff;
+    transition: left 0.3s ease;
+}
+
+/* empurra o conteúdo da página pra não ficar atrás do footer */
+body {
+    padding-bottom: 50px;
+}
+

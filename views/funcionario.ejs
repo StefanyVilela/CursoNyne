@@ -1,32 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/funcionario.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
-<body>\
 
-<header>
-    <button id="menuBtn">&#8942;</button>
-    <span>Sistema de Funcionários</span>
-</header>
+<body>
 
-<nav id="sidebar">
-    <ul>
-        <li><a href="#">🏠 Início</a></li>
-        <li><a href="#">👥 Funcionários</a></li>
-    </ul>
-</nav>
+    <header>
+        <button id="menuBtn">&#8942;</button>
+        <span>Sistema de Funcionários</span>
+    </header>
 
-<div id="overlay" onclick="fecharMenu()"></div>
+    <nav id="sidebar">
+        <ul>
+            <li><a href="#">🏠 Início</a></li>
+            <li><a href="#">👥 Funcionários</a></li>
+        </ul>
+    </nav>
+
+    <div id="overlay" onclick="fecharMenu()"></div>
 
 
     <div class="body">
-    <form id="funcionario" class="funcionario">
+        <form id="funcionario" class="funcionario">
             <h1> Novo funcionário </h1>
             <label for="nome">Nome:</label>
             <input id="nome" type="text">
@@ -39,40 +43,66 @@
             <label for="confirmar">Confirmar senha:</label>
             <input id="confirmar" type="password">
             <button class="botao" id="Cadastrar">Cadastrar</button>
-    </form>
+        </form>
     </div>
 
-    <div class="informações" >
+    <div class="informações">
         <p>
             <span>Funcionários</span>
             <button class="botao">Filtrar</button>
         </p>
-        <table class="table table-hover table-striped md-12">
-            <thead>
-                <tr>
-                    <td>Id</td>
-                    <td>Nome</td>
-                    <td>Email</td>
-                    <td>Usuário</td>
-                    <td>Ações</td>
-                </tr>
-            </thead>
-            <tbody id="tabela">
-            </tbody>
-        </table>
+        <div class="tabela-scroll">
+            <table class="table table-hover table-striped md-12">
+                <thead>
+                    <tr class="informações_ações">
+                        <td>Id</td>
+                        <td>Nome</td>
+                        <td>Email</td>
+                        <td>Usuário</td>
+                        <td>Ações</td>
+                    </tr>
+                </thead>
+                <tbody id="tabela">
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div id="div_formulario" hidden>
         <form id="change_usuarios">
+            <h3>Editar funcionario</h3>
+            <label for="change_name">Novo Nome:</label>
             <input type="text" id="change_name" placeholder="Novo Nome">
+            <label for="change_user">Novo User:</label>
             <input type="text" id="change_user" placeholder="Novo User">
+            <label for="change_email">Novo Email:</label>
             <input type="email" id="change_email" placeholder="Novo Email">
             <button>Editar</button>
         </form>
     </div>
 
+    <div id="div_senha_formulario" hidden>
+        <form id="change_senhas">
+            <h3>Editar Senha</h3>
+            <label for="change_senha">Nova Senha:</label>
+            <input type="text" id="change_senha" placeholder="Nova Senha">
+            <label for="change_confirmar">Confirmar Senha:</label>
+            <input type="text" id="change_confirmar" placeholder="Confirmar Senha">
+            <button>Editar</button>
+        </form>
+    </div>
+
+    <div>
+        <footer>
+            <p class="p_footer">
+                Todos os direitos reservados &nbsp; &nbsp; Versão 1.0
+            </p>
+        </footer>
+    </div>
+
 </body>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/login/funcionario.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/login/funcionario.js"></script>
+
 </html>

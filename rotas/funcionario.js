@@ -45,7 +45,93 @@ router.post("/deletar", (req, ress)=>{
 })
 
 router.post("/editar", uploads.any(), (req, ress)=>{
-    console.log(req.body)
+    const sqlSelect = "SELECT * FROM permissions WHERE userid=?"
+    const sqlUpdate = "UPDATE usuarios SET nome=?, email=?, user=? WHERE userid=?"
+
+    const database = [
+        req.session.user_id,
+        "deletarusuarios"
+    ]
+
+    if(req.session.user_id){
+        mysql.query(sqlSelect, database, (err, result)=>{
+            if(err){
+                console.log(err.message)
+                return ress.json({
+                    errdb:"erro"
+                })
+            }
+            if(!result[0]){
+                return ress.json({
+                    notpermissions:"Sem permissão"
+                })
+            }
+
+            const database= [
+                req.body.nome,
+                req.body.email,
+                req.body.user,
+                req.body.userid
+            ]
+
+            mysql.query(sqlUpdate, database, (err)=>{
+                if(err){
+                    console.log(err.message)
+                    return ress.json({
+                        errdb:"erro"
+                    })
+                }
+                ress.json({status:"Sucesso ao editar usuário!"})
+            })
+        })
+    }
+    else{
+        ress.json({error:"Você não é permitido!"})
+    }
+})
+
+router.post("/editarsenha", uploads.any(), (req, ress)=>{
+    const sqlSelect = "SELECT * FROM permissions WHERE userid=?"
+    const sqlUpdate = "UPDATE usuarios SET senha=? WHERE userid=?"
+
+    const database = [
+        req.session.user_id,
+        "deletarusuarios"
+    ]
+
+    if(req.session.user_id){
+        mysql.query(sqlSelect, database, (err, result)=>{
+            if(err){
+                console.log(err.message)
+                return ress.json({
+                    errdb:"erro"
+                })
+            }
+            if(!result[0]){
+                return ress.json({
+                    notpermissions:"Sem permissão"
+                })
+            }
+
+            const database= [
+                req.body.password,
+                req.body.userid
+            ]
+
+            mysql.query(sqlUpdate, database, (err)=>{
+                if(err){
+                    console.log(err.message)
+                    return ress.json({
+                        errdb:"erro"
+                    })
+                }
+                ress.json({status:"Sucesso ao editar senha!"})
+            })
+        })
+    }
+    else{
+        ress.json({error:"Você não é permitido!"})
+    }
 })
 
 router.post("/", uploads.any(), (req , ress)=>{
