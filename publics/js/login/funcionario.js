@@ -2,8 +2,6 @@ const menuBtn = document.getElementById('menuBtn');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
-
-
 menuBtn.addEventListener('click', () => {
     sidebar.style.left = sidebar.style.left === '0px' ? '-250px' : '0px';
     overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
@@ -22,6 +20,8 @@ $("#funcionario").on("submit", (evt) => {
     const user = document.getElementById("user")
     const email = document.getElementById("email")
     const password = document.getElementById("password")
+
+    
 
     const formData = new FormData()
 
@@ -54,6 +54,9 @@ $("#funcionario").on("submit", (evt) => {
             }
             if (data.notpermissions) {
                 location.href = "/login"
+            }
+            if(data.invalid) {
+                alert(data.invalid)
             }
         }
     })

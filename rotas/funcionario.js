@@ -167,6 +167,7 @@ router.post("/", uploads.any(), (req , ress)=>{
 router.post("/registrar", uploads.any(),(req , ress)=>{
     const sqlInsertInto = "INSERT INTO usuarios (nome, senha, email, user) VALUES (?,?,?,?)"
     const sqlSelect = "SELECT * FROM permissions WHERE userid=? AND name=?"
+    const sqlUserEmail = "SELECT * FROM usuarios WHERE user=? OR email=?"
 
     const database = [
         req.session.user_id,
@@ -186,21 +187,47 @@ router.post("/registrar", uploads.any(),(req , ress)=>{
                     notpermissions:"Sem permissão"
                 })
             }
+
             const database = [
-                req.body.nome,
-                req.body.password,
-                req.body.email,
-                req.body.user
+                req.body.user,
+                req.body.email
             ]
-            mysql.query(sqlInsertInto, database, (err, result)=>{
+
+            mysql.query(sqlUserEmail, database, (err, result)=>{
                 if(err){
+                    console.log(err.message)
                     return ress.json({
-                        erro:"Erro ao inserir"
+                        errdb:"erro"
                     })
                 }
-            })
+                if(result[0]){
+                    let message = null
+                    if(result[0].user==req.body.user){
+                        message="User já em uso!"
+                    }
+                    if(result[0].email==req.body.email){
+                        message="Email já em uso"
+                    }
+                    return ress.json({
+                        invalid:message
+                    })
+                }
+                const database = [
+                    req.body.nome,
+                    req.body.password,
+                    req.body.email,
+                    req.body.user
+                ]
+                mysql.query(sqlInsertInto, database, (err, result)=>{
+                    if(err){
+                        return ress.json({
+                            erro:"Erro ao inserir"
+                        })
+                    }
+                })
 
-            ress.json({status:"Bem vindo!"})
+                ress.json({status:"Bem vindo!"})
+            })
         })
     }
     else{
