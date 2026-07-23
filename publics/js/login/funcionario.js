@@ -2,6 +2,27 @@ const menuBtn = document.getElementById('menuBtn');
 const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 
+$.ajax({
+    url: "/funcionario",
+    method: "post",
+    success: (data) => {
+        if (data.status) {
+            alert(data.status)
+            buscarusuarios()
+        }
+        if (data.error) {
+            location.href = "/login"
+        }
+        if (data.errdb) {
+            alert(data.errdb)
+        }
+        if (data.notpermissions) {
+            location.href = "/login"
+        }
+    }
+})
+
+
 menuBtn.addEventListener('click', () => {
     sidebar.style.left = sidebar.style.left === '0px' ? '-250px' : '0px';
     overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
@@ -21,8 +42,6 @@ $("#funcionario").on("submit", (evt) => {
     const email = document.getElementById("email")
     const password = document.getElementById("password")
 
-    
-
     const formData = new FormData()
 
     if(password.value != document.getElementById("confirmar").value){
@@ -30,12 +49,12 @@ $("#funcionario").on("submit", (evt) => {
         return
     }
 
-    formData.append("nome", nome.value)
+    formData.append("nome", nome.value) // append é uma função que serve para inserir algo no form data
     formData.append("user", user.value)
     formData.append("email", email.value)
     formData.append("password", password.value)
 
-    $.ajax({
+    $.ajax({ // ajax a função que conecta com o servidor
         url: "/funcionario/registrar",
         method: "post",
         data: formData,
@@ -60,26 +79,6 @@ $("#funcionario").on("submit", (evt) => {
             }
         }
     })
-})
-
-$.ajax({
-    url: "/funcionario",
-    method: "post",
-    success: (data) => {
-        if (data.status) {
-            alert(data.status)
-            buscarusuarios()
-        }
-        if (data.error) {
-            location.href = "/login"
-        }
-        if (data.errdb) {
-            alert(data.errdb)
-        }
-        if (data.notpermissions) {
-            location.href = "/login"
-        }
-    }
 })
 
 function tabelafuncionarios(usuarios) {
@@ -133,6 +132,7 @@ function deletarusuarios(){
                     }
                     if(data.status){
                        alert(data.status)
+                       buscarusuarios()
                     }
                     
                 }
@@ -194,6 +194,7 @@ $("#change_usuarios").on("submit", (evt)=>{
             if(data.status){
                 alert(data.status)
                 evt.target.reset()
+                buscarusuarios()
             }
         },
         error:(err)=>{
@@ -236,6 +237,52 @@ $("#change_senhas").on("submit", (evt)=>{
             console.log(err)
         }
     })
+})
+
+$("#filtrar_botao").on('click', () =>{
+       document.getElementById("filtrar_funcionarios").hidden = false
+})
+
+$("#fechar_filtro").on('click', () => {
+    document.getElementById("filtrar_funcionarios").hidden = true;
+});
+
+$("#filtrar_overlay").on('click', () => {
+    document.getElementById("filtrar_funcionarios").hidden = true;
+});
+
+$("#filtrar_user").on("submit", (evt)=>{
+    evt.preventDefault()
+
+    const nome = document.getElementById("filtrar_nome")
+    const email = document.getElementById("filtrar_email")
+    const id = document.getElementById("filtrar_id")
+
+    const formData = new FormData()
+
+    formData.append("nome", nome.value)
+    formData.append("email", email.value)
+    formData.append("id", id.value)
+
+    $.ajax({
+        url:"/funcionario/filtrar",
+        method:"post",
+        data: formData,
+        contentType: false,
+        processData: false,
+        success: (data)=>{
+            if(data.errdb){
+                alert(data.errdb)
+            }
+            if(data.notpermissions){
+                alert(data.notpermissions)
+            }
+            if(data.status){
+                tabelafuncionarios(data.selectUsuarios)
+            }
+        }
+    })
+
 })
 
 function buscarusuarios(){

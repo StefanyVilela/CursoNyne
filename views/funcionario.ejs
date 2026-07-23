@@ -49,7 +49,7 @@
     <div class="informações">
         <p>
             <span>Funcionários</span>
-            <button class="botao">Filtrar</button>
+            <button class="botao" id="filtrar_botao">Filtrar</button>
         </p>
         <div class="tabela-scroll">
             <table class="table table-hover table-striped md-12">
@@ -66,6 +66,21 @@
                 </tbody>
             </table>
         </div>
+    </div>
+
+    <div id="filtrar_funcionarios" hidden>
+        <div id="filtrar_overlay"></div>
+        <form id="filtrar_user">
+            <span id="fechar_filtro">&times;</span>
+            <h3>Filtrar funcionários</h3>
+            <label for="filtrar_nome">Nome:</label>
+            <input type="text" id="filtrar_nome" placeholder="Digite o nome">
+            <label for="filtrar_email">Email:</label>
+            <input type="text" id="filtrar_email" placeholder="Digite o Email">
+            <label for="filtrar_id">Id:</label>
+            <input type="text" id="filtrar_id" placeholder="Digite o Id">
+            <button class="botao">Filtrar</button>
+        </form>
     </div>
 
     <div id="div_formulario" hidden>

@@ -276,5 +276,75 @@ router.post("/usuarios", (req , ress)=>{
     }
 })
 
+router.post("/filtrar", uploads.any(), (req , ress)=>{
+    const sqlSelect = "SELECT * FROM permissions WHERE userid=? AND name=?"
+    const sqlFilter = "SELECT * FROM usuarios"
+
+    const database = [
+        req.session.user_id,
+        "funcionariomodule"
+    ]
+
+    if(req.session.user_id){
+        mysql.query(sqlSelect, database, (err, result)=>{
+            if(err){
+                console.log(err.message)
+                return ress.json({
+                    errdb:"erro"
+                })
+            }
+            if(!result[0]){
+                return ress.json({
+                    notpermissions:"Sem permissão"
+                })
+            }
+            mysql.query(sqlFilter, (err,result)=>{
+                if(err){
+                    console.log(err.message)
+                    return ress.json({
+                        errdb:"erro"
+                    })
+                }
+                let usuarios = result
+                if((/[a-zA-Z]/).test(req.body.nome)){
+                    let cache = []
+                    usuarios.forEach((usuario)=>{
+                        const name = usuario.nome.toLowerCase()
+                        const name2 = req.body.nome.toLowerCase()
+                        if(name.includes(name2)){
+                            cache.push(usuario)
+                        }
+                    })
+                    usuarios = cache
+                }
+                if((/[a-zA-Z]/).test(req.body.email)){
+                    let cache = []
+                    usuarios.forEach((usuario)=>{
+                        const email = usuario.email.toLowerCase()
+                        const email2 = req.body.email.toLowerCase()
+                        if(email.includes(email2)){
+                            cache.push(usuario)
+                        }
+                    })
+                    usuarios = cache
+                }
+                if(Number(req.body.id) != 0){
+                    let cache = []
+                    usuarios.forEach((usuario)=>{
+                        if(usuario.userid == req.body.id){
+                            cache.push(usuario)
+                        }
+                    })
+                    usuarios = cache
+                }
+                ress.json({
+                    status: "Sucesso",
+                    selectUsuarios: usuarios,
+                })
+            })
+        })
+    }
+})
+
 
 module.exports = router
